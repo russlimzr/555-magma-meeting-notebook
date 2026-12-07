@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1d8">
+  <meta name="description" content="An English audio notebook from the 555 Thainanese and Magma Group partnership discussion, with timestamped chapters and the next meeting plan.">
+  <meta property="og:title" content="A growth partner for 555?">
+  <meta property="og:description" content="Listen to the 555 × Magma partnership discussion and explore the English chapter notes, deal terms and action plan.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://555-meeting-notes-production.up.railway.app/assets/cover.jpg">
+  <title>555 × Magma Group · Meeting notebook</title>
+  <link rel="preload" href="/assets/lilita.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/poppins.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.9a1 1 0 0 1 1.5-.87l12 7.1a1 1 0 0 1 0 1.74l-12 7.1A1 1 0 0 1 7 19.1z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zm7.5 0H18v16h-4.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6.5 2-2 2a4 4 0 0 0 5.7 5.7l3-3M16 13l2.3-2.3a4 4 0 1 0-5.7-5.7l-3 3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m13.8 5.4 4.8 4.8M3 21l5.4-1.4L20 8a2 2 0 0 0 0-2.8l-1.3-1.3a2 2 0 0 0-2.8 0L4.4 15.6z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <a class="skip" href="#chapters">Skip to chapters</a>
+  <header class="mast wrap">
+    <a class="home" href="/" aria-label="555 meeting notebook home"><img src="/assets/logo.png" alt="555 Thainanese Chicken Rice"><span class="mast-name">Meeting notebook</span></a>
+    <nav aria-label="Main navigation"><a class="desktop-nav" href="#chapters">Chapters</a><a class="desktop-nav" href="#plan">Action plan</a><button class="desktop-nav open-speakers" type="button">Speaker names</button><a class="pdf" href="/assets/infographic.png" download>Download infographic <svg class="icon"><use href="#i-download"/></svg></a></nav>
+  </header>
+  <nav class="mobile-menu wrap" aria-label="Meeting shortcuts"><a href="#chapters">Chapters</a><a href="#plan">Action plan</a><button class="open-speakers" type="button"><svg class="icon"><use href="#i-edit"/></svg> Speaker names</button></nav>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="lead">
+        <div class="eyebrow red"><span class="line"></span> Partnership discussion</div>
+        <h1 id="title">A growth partner<br>for <em>555?</em></h1>
+        <p>Magma wants a majority stake to help fund new restaurants. 555 is open to exploring it. Price, control and the first openings are still on the table.</p>
+        <div class="date"><strong>555 Thainanese × Magma Group</strong><span class="date-point"> · </span><time datetime="2026-12-07">7 December 2026</time></div>
+      </div>
+      <figure class="hero-image"><img src="/assets/cover.jpg" alt="Chicken rice and side dishes being served at a 555 Thainanese table" fetchpriority="high"></figure>
+    </section>
+    <section class="console" id="recording" aria-label="Meeting audio player">
+      <button class="play-main play-toggle" aria-label="Play recording"><svg class="icon play-icon"><use href="#i-play"/></svg></button>
+      <div class="console-title"><span class="eyebrow">Original audio</span><strong id="player-topic">Meeting recording</strong></div>
+      <div class="seek-group">
+        <div class="timeline"><canvas id="waveform" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="10108" value="0" step="1" aria-label="Seek through recording"></div>
+        <div class="clock"><span id="elapsed">0:00</span><span id="duration">2:48:28</span></div>
+      </div>
+      <div class="audio-tools"><label class="speed-label" title="Playback speed"><span class="sr-only">Playback speed</span><select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button class="icon-btn share-current" aria-label="Copy link to current time" title="Copy link to this time"><svg class="icon"><use href="#i-link"/></svg></button></div>
+      <audio id="meeting-audio" src="/assets/meeting.mp3" preload="metadata"></audio>
+      <p id="audio-status" class="audio-status" role="status" hidden></p>
+    </section>
+    <section class="highlights" aria-labelledby="numbers">
+      <div class="section-kicker"><h2 id="numbers" class="eyebrow">Three numbers from the table</h2><span></span></div>
+      <div class="figures">
+        <a class="figure" href="?t=1483" data-jump="1483"><div class="figure-heading"><b>51<span>%</span></b><span class="listen"><svg class="icon"><use href="#i-play"/></svg>24:43</span></div><h3>Majority stake</h3><p>Magma’s starting point for funding expansion.</p></a>
+        <a class="figure" href="?t=9952" data-jump="9952"><div class="figure-heading"><b>3 <span>sites</span></b><span class="listen"><svg class="icon"><use href="#i-play"/></svg>2:45:52</span></div><h3>Planning example</h3><p>Bring the opening cost and payback for each site.</p></a>
+        <a class="figure" href="?t=7759" data-jump="7759"><div class="figure-heading"><b>2–3 <span>years</span></b><span class="listen"><svg class="icon"><use href="#i-play"/></svg>2:09:19</span></div><h3>Review horizon</h3><p>Test whether 555 can pursue a standalone listing.</p></a>
+      </div>
+    </section>
+    <section class="chapters" id="chapters" aria-labelledby="chap-title">
+      <div class="section-head"><div><div class="eyebrow green"><span class="line"></span> The recording</div><h2 id="chap-title">Chapter notes</h2></div><button class="outline edit-speakers" type="button"><svg class="icon"><use href="#i-edit"/></svg>Edit speaker names</button></div>
+      <details class="calendar"><summary><span>Dates and milestones discussed</span><svg class="icon"><use href="#i-down"/></svg></summary><div class="calendar-grid">
+        <a href="?t=238" data-jump="238"><strong>Late Dec 2026</strong><span>Magma expected a separate six-outlet brand to join.</span><small>Listen at 3:58 ↗</small></a>
+        <a href="?t=4242" data-jump="4242"><strong>2027</strong><span>555 would model new sites and their funding needs.</span><small>Listen at 1:10:42 ↗</small></a>
+        <a href="?t=3878" data-jump="3878"><strong>After 1–2 years</strong><span>Actual profit could trigger an extra payment to shareholders.</span><small>Listen at 1:04:38 ↗</small></a>
+        <a href="?t=2620" data-jump="2620"><strong>Around 2030</strong><span>A possible listing horizon, conditional on earnings and scale.</span><small>Listen at 43:40 ↗</small></a>
+      </div></details>
+      <div class="filters"><label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search chapters, brands or speakers" aria-label="Search chapters, brands or speakers"></label><label class="category-wrap"><span class="sr-only">Filter by topic</span><select id="category"><option value="">All topics</option></select><svg class="icon"><use href="#i-down"/></svg></label></div>
+      <div id="list-state" class="list-state" aria-live="polite">Loading chapter notes…</div><ol class="chapter-list" id="chapter-list"></ol><button id="more" class="outline show-more" hidden>Show more chapters</button>
+    </section>
+    <section id="plan" class="plan" aria-labelledby="plan-title">
+      <div class="plan-intro"><div class="eyebrow cream"><span class="line"></span> Follow-up plan</div><h2 id="plan-title">Back to <br>the table.</h2><p>The next discussion needs evidence from the first store and a costed plan for the next ones. The teams left the meeting date open.</p><a href="/assets/brief.pdf" class="plan-pdf">Read the full brief <svg class="icon"><use href="#i-up-right"/></svg></a></div>
+      <ol class="tasks"><li><div><small>555 shareholders</small><h3>Align on ownership</h3><p>Ask the 70% shareholder what stake they would sell and what funds should stay in 555.</p></div></li><li><div><small>Both teams · Before sharing accounts</small><h3>Sign the NDA and review the numbers</h3><p>Reconcile monthly sales, operating profit, setup costs and debt to the outlet accounts.</p></div></li><li><div><small>555 operations · For the next meeting</small><h3>Cost the 2027 sites</h3><p>Compare opening cash, rent, staffing, break-even sales and payback for each candidate location.</p></div></li><li><div><small>Both teams · After financial review</small><h3>Put the terms in writing</h3><p>Set out share purchases, new capital, decision rights, shared fees and any future payment linked to profit.</p></div></li></ol>
+    </section>
+  </main>
+  <footer class="wrap foot"><span>555 Thainanese Chicken Rice</span><div class="foot-links"><a href="/assets/all-infographics.zip" download>All infographic pages (.zip)</a><a href="#recording">Back to recording ↑</a></div></footer>
+  <div id="mini-player" class="mini-player" hidden><button class="mini-play play-toggle" aria-label="Pause recording"><svg class="icon play-icon"><use href="#i-pause"/></svg></button><a href="#recording" id="mini-text">Meeting recording</a><button class="icon-btn share-current" aria-label="Copy link to current time"><svg class="icon"><use href="#i-link"/></svg></button></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="speaker-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="eyebrow green">Meeting contributors</span><button class="dialog-close" aria-label="Close speaker editor"><svg class="icon"><use href="#i-close"/></svg></button></div><h2 id="dialog-title">Speaker names</h2><p>Change how a speaker appears throughout this notebook. Saved names are visible to everyone.</p><form id="speaker-form"><label>Speaker<select id="speaker-id" required></select></label><label>Display name<input id="speaker-name" autocomplete="off" maxlength="80" required></label><div class="dialog-foot"><span id="save-status" role="status"></span><button id="save-name" class="save" type="submit">Save name</button></div></form></dialog>
+</body>
+</html>

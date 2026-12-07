@@ -1,0 +1,21 @@
+name: Publish meeting recording
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch and verify the recording
+        run: |
+          curl --fail --location --retry 3 --output meeting.mp3 https://555-meeting-notes-production.up.railway.app/assets/meeting.mp3
+          echo "cae2216c5d8fbc89513ea2288f5991cb7c605b00d33497fb764ba4d108b11723  meeting.mp3" | sha256sum --check
+          curl --fail --location --retry 3 --output all-infographics.zip https://555-meeting-notes-production.up.railway.app/assets/all-infographics.zip
+          echo "b237e7bf69c49466fce73a6591903c7b70d2de70f26764321c15311197b3be4c  all-infographics.zip" | sha256sum --check
+      - name: Publish verified audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view meeting-audio --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create meeting-audio --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Partnership discussion · 7 December 2026" --notes "The full 2:48:28 source-language recording in MP3 format."
+          gh release upload meeting-audio meeting.mp3 all-infographics.zip --repo "$GITHUB_REPOSITORY"
